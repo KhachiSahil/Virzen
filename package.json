@@ -1,0 +1,22 @@
+{
+  "name": "virzen",
+  "version": "1.0.0",
+  "description": "Workspace is a server-authoritative, real-time virtual office: a shared 2D space where employees walk, sit at desks, talk over proximity voice, broadcast announcements, and peek at coworkers' screens. The product thesis is that spatial presence — not a grid of video tiles — is what makes remote collaboration feel like working inside a real company.",
+  "license": "ISC",
+  "workspaces": [
+    "apps/*"
+  ],
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "lessgo": "concurrently \"npm run dev -w apps/server\" \"npm run dev -w apps/client\"",
+    "build": "npm run build -w apps/server && npm run build -w apps/client"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
