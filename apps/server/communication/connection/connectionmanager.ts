@@ -2,14 +2,16 @@ import type WebSocket from "ws";
 type Connection = {
     id: string;
     socket: WebSocket;
+    isAlive : boolean
 };
-let connectionManager = new Map<string, Connection>();
+const connectionManager = new Map<string, Connection>();
 
 export function addConnection(socket: WebSocket) {
     const id = crypto.randomUUID();
     connectionManager.set(id, {
         id,
-        socket
+        socket,
+        isAlive : true
     })
     return id;
 }
@@ -23,7 +25,7 @@ export function getConnection(id: string) {
 }
 
 export function getAllConnections() {
-
+    return connectionManager.values();
 }
 
 export function getConnectionCount() {

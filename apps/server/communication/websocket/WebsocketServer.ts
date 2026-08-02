@@ -1,20 +1,35 @@
-import { WebSocketServer } from "ws";
+import WebSocket, { WebSocketServer } from "ws";
 import { Server } from "node:http";
-import { addConnection, removeConnection } from "../connection/connectionmanager.js";
+import { addConnection, getConnection, removeConnection } from "../connection/connectionmanager.js";
+import { packetRouter } from "../packet/packetRouter.js";
+import { heartBeat } from "./heartBeat.js";
 
 export default function IntializeWebSocketServer(server: Server) {
     const wss = new WebSocketServer({ server });
-    wss.on('connection', (client) => {
+    heartBeat();;
 
-       const id = addConnection(client);
-        console.log(`client connected ${id}`)
-        
+    wss.on('connection', (client) => {
+        const connectionID = addConnection(client);
+        console.log(`client connected ${connectionID}`)
+
         client.on('message', (message) => {
-             console.log(message.toString());
+            try {
+                const packet = JSON.parse(message.toString());
+                packetRouter({ connectionID, packet });
+            } catch (error) {
+                console.log("invalid JSON type");
+            }
+        })
+
+        client.on('pong', () => {
+            const connectionValue = getConnection(connectionID)
+            if (connectionValue)
+                connectionValue.isAlive = true;
         })
 
         client.on('close', () => {
-            console.log(removeConnection(id));
+            removeConnection(connectionID);
+            console.log(`Client disconnected: ${connectionID}`);
         })
     })
 }
