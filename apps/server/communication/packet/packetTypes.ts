@@ -6,3 +6,13 @@ export interface packetType {
         payload: object
     }
 }
+
+export interface authPacketType {
+    connectionID : string
+    packet : {
+        type : string,
+        payload : {
+            token : string
+        }
+    }
+}
