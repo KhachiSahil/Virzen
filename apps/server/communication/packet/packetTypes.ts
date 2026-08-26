@@ -16,3 +16,9 @@ export interface authPacketType {
         }
     }
 }
+export interface senderPacketTypes {
+    type : string
+    payload : {
+        message : string
+    }
+}

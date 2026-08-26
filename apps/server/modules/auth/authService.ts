@@ -1,10 +1,13 @@
 import { setIsAuthenticated } from "../../communication/connection/connectionmanager.js"
+import { verifyAccessToken } from "./jwt.js"
 
 interface authServiceType {
-    connectionID : string,
     token : string
 }
-export default function authService({connectionID,token}: authServiceType){
-    //jwt logic here
-    console.log(setIsAuthenticated(connectionID,"sahil"))
+export default function authService({token}: authServiceType){
+    const response = verifyAccessToken(token);
+    if(!response)
+        return null;
+    return response
+        
 }
